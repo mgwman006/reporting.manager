@@ -14,10 +14,10 @@ RUN mvn clean package -DskipTests
 FROM openjdk:17-jdk-slim
 
 # Copy the jar to the production image from the builder stage.
-COPY --from=builder /app/target/landlordtenant-*.jar /app.jar
+COPY --from=builder /app/target/project.manager-*.jar /app.jar
 
-# Expose port 8080
-EXPOSE 8080
+# Expose the app port
+EXPOSE 8084
 
 # Run the web service on container startup.
 CMD ["java", "-jar", "/app.jar"]
