@@ -11,9 +11,9 @@ jobs:
     environment: dev
 
     env:
-      DB_URL: ${{ secrets.TANTE_MAIN_DB_URL }}
-      DB_USERNAME: ${{ secrets.PROJECT_MANAGER_DB_USERNAME }}
-      DB_PASSWORD: ${{ secrets.PROJECT_MANAGER_DB_PASSWORD }}
+      DB_URL: ${{ secrets.DB_URL }}
+      DB_USERNAME: ${{ secrets.DB_USERNAME }}
+      DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
       SERVER_PORT: 8084
 
     steps:
@@ -45,9 +45,9 @@ jobs:
 
           ssh -o StrictHostKeyChecking=no -i private_key \
           ${{ secrets.EC2_USERNAME }}@${{ secrets.EC2_HOST }} \
-          "DB_URL='${{ secrets.TANTE_MAIN_DB_URL }}' \
-           DB_USERNAME='${{ secrets.PROJECT_MANAGER_DB_USERNAME }}' \
-           DB_PASSWORD='${{ secrets.PROJECT_MANAGER_DB_PASSWORD }}' \
+          "DB_URL='${{ secrets.DB_URL }}' \
+           DB_USERNAME='${{ secrets.DB_USERNAME }}' \
+           DB_PASSWORD='${{ secrets.DB_PASSWORD }}' \
            bash -s" << 'EOF'
 
           set -e
