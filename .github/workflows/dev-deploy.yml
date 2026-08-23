@@ -48,6 +48,7 @@ jobs:
           "DB_URL='${{ secrets.DB_URL }}' \
            DB_USERNAME='${{ secrets.DB_USERNAME }}' \
            DB_PASSWORD='${{ secrets.DB_PASSWORD }}' \
+           SERVER_PORT='${{ secrets.SERVER_PORT }}' \
            bash -s" << 'EOF'
 
           set -e
@@ -69,10 +70,9 @@ jobs:
             -e DB_URL="$DB_URL" \
             -e DB_USERNAME="$DB_USERNAME" \
             -e DB_PASSWORD="$DB_PASSWORD" \
-            -e SERVER_PORT="8084" \
+            -e SERVER_PORT="$SERVER_PORT" \
             project-manager:dev
 
           EOF
 
           rm private_key
-
